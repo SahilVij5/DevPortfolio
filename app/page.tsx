@@ -1,30 +1,55 @@
+import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import { DotPanel } from "@/components/layout/dot-panel";
 import { Row } from "@/components/layout/row";
 import { SectionHeading } from "@/components/layout/section-heading";
+import { ProjectGrid } from "@/components/projects/project-grid";
+import { About } from "@/components/sections/about";
+import { Experience } from "@/components/sections/experience";
+import { Hero } from "@/components/sections/hero";
+import { InfoCard } from "@/components/sections/info-card";
+import { SocialGrid } from "@/components/sections/social-grid";
+import { Technologies } from "@/components/sections/technologies";
 import { site } from "@/content/site";
 
-/** Stage 1 shell: demonstrates the grid. Stage 2 replaces these with real sections. */
 export default function HomePage() {
   return (
     <>
       <Row innerClassName="py-0">
         <DotPanel />
       </Row>
-      <Row innerClassName="py-14">
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{site.name}</h1>
-        <p className="mt-2 font-mono text-sm text-muted">{site.role}</p>
-        <p className="mt-4 max-w-xl text-muted">{site.tagline}</p>
+      <Row innerClassName="py-12 sm:py-14">
+        <Hero />
       </Row>
-      {site.nav.map((item, i) => (
-        <Row key={item.href} as="section" aria-labelledby={item.href.slice(1)} innerClassName="py-12">
-          <SectionHeading
-            id={item.href.slice(1)}
-            index={String(i + 1).padStart(2, "0")}
-            title={item.label}
-          />
-          <p className="text-sm text-subtle">Section content arrives in stage 2.</p>
-        </Row>
-      ))}
+      <Row innerClassName="space-y-4 py-8">
+        <InfoCard />
+        <SocialGrid />
+      </Row>
+      <Row as="section" aria-labelledby="work-heading" id="work" innerClassName="py-12">
+        <SectionHeading id="work-heading" index="01" title="What I do" />
+        <About />
+      </Row>
+      <Row as="section" aria-labelledby="stack-heading" innerClassName="py-12">
+        <SectionHeading id="stack-heading" index="02" title="Technologies" />
+        <Technologies />
+      </Row>
+      <Row as="section" aria-labelledby="experience-heading" id="experience" innerClassName="py-12">
+        <SectionHeading id="experience-heading" index="03" title="Experience" />
+        <Experience />
+      </Row>
+      <Row as="section" aria-labelledby="projects-heading" id="projects" innerClassName="py-12">
+        <div className="flex items-baseline justify-between gap-4">
+          <SectionHeading id="projects-heading" index="04" title="Featured projects" />
+          <Link
+            href="/projects"
+            className="mb-6 inline-flex shrink-0 items-center gap-1 text-sm text-muted transition-colors duration-150 hover:text-accent-text"
+          >
+            View all
+            <ArrowUpRight className="size-3.5" aria-hidden />
+          </Link>
+        </div>
+        <ProjectGrid projects={site.projects.slice(0, site.featuredCount)} />
+      </Row>
     </>
   );
 }

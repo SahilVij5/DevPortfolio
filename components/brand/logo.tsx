@@ -10,7 +10,7 @@ export function Logo() {
       aria-label={`${site.name}, home`}
     >
       <Seal className="size-6 transition-transform duration-200 ease-out group-hover:-rotate-6" />
-      <span className="font-mono text-sm font-medium tracking-tight">{site.name}</span>
+      <span className="hidden font-mono text-sm font-medium tracking-tight min-[480px]:inline">{site.name}</span>
     </Link>
   );
 }

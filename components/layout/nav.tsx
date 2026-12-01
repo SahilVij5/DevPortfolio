@@ -12,7 +12,7 @@ export function Nav() {
         className="rail-x mx-auto flex h-14 w-full max-w-3xl items-center justify-between gap-4 px-5 sm:px-8"
       >
         <Logo />
-        <ul className="hidden items-center gap-6 text-sm text-muted sm:flex">
+        <ul className="flex items-center gap-4 text-[0.8rem] text-muted sm:gap-6 sm:text-sm">
           {site.nav.map((item) => (
             <li key={item.href}>
               <a href={item.href} className="transition-colors duration-150 hover:text-foreground">

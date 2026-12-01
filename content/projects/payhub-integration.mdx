@@ -1,0 +1,48 @@
+## Overview
+
+PayHub is the company's in-house UPI pay-in/payout platform. I integrated it into our product apps so they can collect payments and send payouts across multiple gateways through one consistent interface: payment intents, signed webhook callbacks, pending-status polling, and failure and refund handling.
+
+## The problem
+
+Payment gateways don't behave like a simple function call. A payment can succeed, fail, or sit in "pending" for a long time. Callbacks can arrive late, more than once, or not at all. Anyone can send an HTTP request to a public webhook URL.
+
+Each product app needed to handle all of this correctly without every team re-learning the same lessons.
+
+## What I built
+
+<Flow
+  caption="Pay-in path: the app creates an intent, the user pays over UPI, and the final status arrives by signed webhook or by polling, whichever comes first."
+  steps={[
+    { label: "Product app", detail: "Django + DRF" },
+    { label: "Payment intent", detail: "stored before redirect" },
+    { label: "PayHub", detail: "routes to a gateway", accent: true },
+    [
+      { label: "Gateway A", detail: "UPI" },
+      { label: "Gateway B", detail: "UPI" },
+    ],
+  ]}
+  returnPath="signed webhook → verify signature → update intent  ·  Celery poller for intents stuck in pending"
+/>
+
+- **Payment intents** recorded in PostgreSQL before the user is sent to pay, so every transaction has a row to reconcile against.
+- **Webhook handlers** that verify the callback signature before trusting anything in the payload.
+- **Pending-transaction polling** with Celery for payments that never receive a callback.
+- **Failure and refund handling** so a payment's final state is always recorded and refunds trace back to the original intent.
+
+## Key engineering decisions
+
+**Verify, then trust.** Callbacks are checked against a signature computed with a shared secret before the payload is parsed into business logic. Unsigned or mismatched requests are rejected. {/* TODO: confirm the signature scheme (e.g. HMAC-SHA256 over the raw body) */}
+
+**Make status updates safe to repeat.** Webhooks and the poller can both report the same final status. Updates only move an intent forward in its lifecycle, so processing the same event twice does nothing harmful. {/* TODO: confirm */}
+
+**Polling as a safety net, not the main path.** Webhooks are the fast path. A scheduled Celery task re-checks intents that have stayed pending too long, so a lost callback doesn't leave a customer's payment in limbo. {/* TODO: confirm polling interval / give-up rules */}
+
+## Stack
+
+Django, Django REST Framework, Celery, PostgreSQL.
+
+## What I'd do next
+
+- Store raw webhook payloads in an append-only events table for easier debugging and replay.
+- Dashboards for pending-age and failure-rate per gateway.
+- A small shared client library so new product apps get the integration for free.

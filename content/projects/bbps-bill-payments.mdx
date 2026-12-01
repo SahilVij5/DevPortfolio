@@ -1,0 +1,43 @@
+## Overview
+
+A bill payments module built on BBPS (Bharat Bill Payment System) aggregator APIs: fetch a customer's bill, pay it, and handle mobile/DTH recharges. I built the backend integration and the API the product apps call.
+
+## The problem
+
+BBPS covers many billers (electricity, water, gas, broadband, and more), and each biller expects different customer identifiers. Requests to the aggregator must be signed, and a bill payment is a real money movement, so a half-finished request can't be treated as "probably fine".
+
+## What I built
+
+<Flow
+  caption="Bill pay path: the app picks a biller, the backend builds and signs the request, and the aggregator talks to BBPS."
+  steps={[
+    { label: "Product app", detail: "biller picker, bill details" },
+    { label: "Django API", detail: "JWT-authenticated" },
+    { label: "Biller mapping", detail: "operator → required fields", accent: true },
+    { label: "Request signer", detail: "checksum per request" },
+    { label: "BBPS aggregator", detail: "fetch · pay · recharge" },
+  ]}
+  returnPath="aggregator response → transaction status stored and returned to the app"
+/>
+
+- **Bill fetch** that asks the right questions for each biller before showing the amount due.
+- **Bill pay and recharges**, with every request and response recorded against a transaction.
+- A **JWT-authenticated** REST API for the product apps.
+
+## Key engineering decisions
+
+**Checksum-signed requests.** Every outgoing request is signed with a checksum the aggregator verifies, using keys kept out of the codebase in environment configuration. {/* TODO: confirm checksum algorithm and which fields are covered */}
+
+**Biller/operator mapping as data.** Instead of hard-coding each biller, a mapping table describes which identifiers a biller needs (consumer number, account ID, and so on). The app renders the right form from that mapping, and adding a biller doesn't need a code change. {/* TODO: confirm mapping is stored in DB vs config */}
+
+**Record before you send.** A transaction row exists before the payment request leaves the server, so an unclear response can be reconciled later instead of lost. {/* TODO: confirm */}
+
+## Stack
+
+Python, Django, REST APIs, JWT, Postman (for API collections and testing against the aggregator).
+
+## What I'd do next
+
+- A status re-check job for transactions that end in an unclear state.
+- Contract tests from the Postman collections, run in CI.
+- Biller-level metrics for success and failure rates.

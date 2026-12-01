@@ -1,0 +1,52 @@
+## Overview
+
+A full multi-vendor marketplace that I designed, built, and shipped solo in **6 weeks**: seller and buyer accounts, checkout, the order lifecycle, transactional emails, and auto-generated PDF invoices. As part of launch I also migrated **lakhs of existing ledger rows** into PostgreSQL.
+
+## The problem
+
+The business needed a working marketplace quickly, with real sellers, real orders, and proper invoices from day one, plus a large history of ledger data from the old system that had to come across intact.
+
+## What I built
+
+<Flow
+  caption="Order path: checkout creates an order that moves through its lifecycle, triggering emails and an invoice along the way."
+  steps={[
+    [
+      { label: "Buyer storefront", detail: "Next.js" },
+      { label: "Seller dashboard", detail: "Next.js" },
+    ],
+    { label: "Django API", detail: "accounts, catalogue, checkout" },
+    { label: "Order lifecycle", detail: "placed → fulfilled", accent: true },
+    [
+      { label: "Emails", detail: "transactional" },
+      { label: "PDF invoice", detail: "auto-generated" },
+    ],
+  ]}
+  returnPath="PostgreSQL: orders, sellers, and the migrated ledger"
+/>
+
+- **Seller and buyer accounts** with separate dashboards.
+- **Checkout and an order lifecycle** with clear states. {/* TODO: confirm the payment gateway used at checkout */}
+- **Transactional emails** at each important step.
+- **Auto-generated PDF invoices** for every order.
+- A **data migration** that moved lakhs of ledger rows from the old system into PostgreSQL.
+
+## Key engineering decisions
+
+**Scope for six weeks.** I put the effort into the parts that carry money and trust (checkout, order states, invoices, and the migrated ledger) and kept everything else deliberately simple.
+
+**Invoices generated from order data, not edited by hand.** Each invoice is rendered from the order record, so the PDF always matches what's in the database. {/* TODO: confirm PDF library and whether invoices are GST-formatted */}
+
+**Migrate in batches and verify.** The ledger migration ran in batches with row counts and totals checked against the source, so missing or duplicated rows would show up before go-live. {/* TODO: confirm the verification approach */}
+
+**Containerised from the start.** Docker kept local, staging, and production environments the same, which matters when one person is doing all of it. {/* TODO: confirm */}
+
+## Stack
+
+Django, Next.js, PostgreSQL, Docker.
+
+## What I'd do next
+
+- Seller payouts with automatic settlement reports.
+- Search and filtering backed by PostgreSQL full-text search.
+- End-to-end tests for checkout and order transitions.

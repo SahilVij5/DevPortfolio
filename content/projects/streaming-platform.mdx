@@ -1,0 +1,51 @@
+## Overview
+
+A video platform where viewers can either rent a single title (pay-per-view) or subscribe, with both models drawing from **one wallet**. Video is delivered through Cloudflare Stream with signed URLs, and background work runs on Celery. I built the backend, the frontend, and the deployment.
+
+## The problem
+
+Pay-per-view and subscriptions usually live in separate systems: one-off purchases on one side, recurring plans on the other. Running them side by side raises questions that need clear answers:
+
+- Who can watch this video right now, and until when?
+- What happens when a rental expires mid-session?
+- How do you stop someone from just sharing the video URL?
+
+## What I built
+
+<Flow
+  caption="Playback path: an access check against wallet-funded entitlements, then a short-lived signed URL from Cloudflare Stream."
+  steps={[
+    { label: "Next.js frontend", detail: "catalogue, player" },
+    { label: "Django + DRF", detail: "wallet & entitlements" },
+    [
+      { label: "Rental", detail: "48-hour window", accent: true },
+      { label: "Subscription", detail: "plan period" },
+    ],
+    { label: "Signed URL", detail: "short-lived token" },
+    { label: "Cloudflare Stream", detail: "video delivery" },
+  ]}
+  returnPath="Celery jobs: expire rentals, handle subscription renewals"
+/>
+
+- **One wallet** that funds both rentals and subscriptions.
+- **Entitlements** that record what a user can watch and until when.
+- **Signed playback URLs** from Cloudflare Stream, issued only after an access check.
+- **Celery jobs** for time-based work such as expiring access. {/* TODO: confirm which jobs run on Celery (renewals? notifications?) */}
+
+## Key engineering decisions
+
+**48-hour access windows.** A rental grants access for 48 hours from purchase. The window is stored as an explicit expiry on the entitlement, so "can this user watch?" is a single, fast check. {/* TODO: confirm the window starts at purchase, not at first play */}
+
+**Signed URLs instead of public video links.** Cloudflare Stream only serves a video with a valid, short-lived signed token. A copied URL stops working soon after, and a user without an entitlement never gets a token.
+
+**Entitlements decoupled from payment method.** Whether access came from a rental or a subscription, the player asks the same question. Adding another access model later doesn't touch playback code. {/* TODO: confirm */}
+
+## Stack
+
+Django, Django REST Framework, Next.js, Celery, Cloudflare Stream.
+
+## What I'd do next
+
+- Watch-progress tracking so viewers can resume across devices.
+- Wallet top-up and spend reports for admins.
+- Load-testing the signed-URL endpoint ahead of big releases.

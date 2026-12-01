@@ -1,0 +1,47 @@
+## Overview
+
+RewardHub is a multi-tenant SaaS for running rewards programmes and business payouts. Each business gets its own isolated workspace to manage recipients, fund rewards, and send payouts over Indian bank rails (UPI, IMPS, NEFT). I built it end-to-end: data model, API, dashboard, and deployment. It's live at [frolerstream.com](https://frolerstream.com). {/* TODO: confirm the live URL is the right one for RewardHub */}
+
+## The problem
+
+Businesses that pay out rewards, incentives, or cashbacks to many people usually stitch it together with spreadsheets and manual bank uploads. That breaks down quickly: there's no audit trail, no clear status per payout, and every new client means another copy of the same messy process.
+
+A SaaS version has a harder requirement on top: **one tenant must never see another tenant's data**, even if an application-level filter is forgotten somewhere.
+
+## What I built
+
+<Flow
+  caption="Request path: every API request runs inside a tenant-scoped database session; payouts go out over bank rails and come back as status updates."
+  steps={[
+    { label: "Next.js dashboard", detail: "TypeScript, per-tenant workspace" },
+    { label: "Django + DRF API", detail: "auth, tenant resolved per request" },
+    { label: "PostgreSQL", detail: "Row-Level Security on tenant tables", accent: true },
+    [
+      { label: "Payout flow", detail: "UPI / IMPS / NEFT" },
+      { label: "Ledger", detail: "status per payout" },
+    ],
+  ]}
+  returnPath="payment provider status callbacks update payout state"
+/>
+
+- A tenant-aware dashboard for managing recipients, rewards, and payouts.
+- A DRF API where every request resolves the current tenant before touching data.
+- Payout flows over **UPI, IMPS, and NEFT**, with each payout tracked through its lifecycle. {/* TODO: confirm which payment provider/gateway handles the payouts (PayHub?) */}
+
+## Key engineering decisions
+
+**Tenant isolation in the database, not just the ORM.** Tenant tables have PostgreSQL **Row-Level Security** policies keyed on the current tenant. The API sets the tenant for the database session at the start of each request, so a query that forgets a `WHERE tenant_id = …` filter still can't return another tenant's rows. {/* TODO: confirm how tenant context is set (e.g. SET LOCAL app.tenant_id per transaction) */}
+
+**Payouts as a state machine.** A payout moves through explicit states (created, processing, succeeded, failed) instead of a single boolean, so retries and reconciliation have something solid to work against. {/* TODO: confirm state names */}
+
+**One codebase, many tenants.** New businesses are onboarded as data, not as new deployments. {/* TODO: confirm */}
+
+## Stack
+
+Next.js, TypeScript, Django, Django REST Framework, PostgreSQL.
+
+## What I'd do next
+
+- Automated tests that try cross-tenant reads, to prove the RLS policies hold as the schema grows.
+- A reconciliation job that compares the ledger against provider settlement reports.
+- Per-tenant webhooks so businesses can react to payout status changes in their own systems.

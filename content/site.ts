@@ -147,7 +147,7 @@ export const site = {
     {
       kind: "resume",
       label: "Resume",
-      handle: "PDF · 1 page",
+      handle: "PDF",
       href: "/resume.pdf",
       external: false,
     },

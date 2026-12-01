@@ -117,3 +117,20 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Auto-numbered section headings ---------- */
+main {
+  counter-reset: section;
+}
+
+.section-heading {
+  counter-increment: section;
+}
+
+.section-heading::before {
+  content: counter(section, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--subtle);
+}

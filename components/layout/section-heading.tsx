@@ -1,14 +1,12 @@
-type SectionHeadingProps = {
-  id: string;
-  index: string;
-  title: string;
-};
+type SectionHeadingProps = { id: string; title: string };
 
-/** Small mono index + heading, e.g. "02 — About". */
-export function SectionHeading({ id, index, title }: SectionHeadingProps) {
+/**
+ * Heading with an auto-numbered mono index ("01", "02", ...). Numbering uses a CSS
+ * counter so it stays sequential when an optional section (e.g. GitHub) is hidden.
+ */
+export function SectionHeading({ id, title }: SectionHeadingProps) {
   return (
-    <h2 id={id} className="mb-6 flex items-baseline gap-3 text-lg font-semibold tracking-tight">
-      <span className="font-mono text-xs font-normal text-subtle">{index}</span>
+    <h2 id={id} className="section-heading mb-6 flex items-baseline gap-3 text-lg font-semibold tracking-tight">
       {title}
     </h2>
   );

@@ -1,6 +1,7 @@
-import { Eye } from "lucide-react";
+import { Suspense } from "react";
 import { SiGithub } from "react-icons/si";
 import { Logo } from "@/components/brand/logo";
+import { ViewCount } from "@/components/live/view-count";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { site } from "@/content/site";
 
@@ -22,10 +23,10 @@ export function Nav() {
           ))}
         </ul>
         <div className="flex items-center gap-1">
-          {/* Stage 3 replaces this with the live count from Redis. */}
-          <span className="mr-1 hidden items-center gap-1.5 font-mono text-xs text-subtle sm:inline-flex">
-            <Eye className="size-3.5" aria-hidden />
-            <span>—</span>
+          <span className="hidden sm:contents">
+            <Suspense fallback={null}>
+              <ViewCount />
+            </Suspense>
           </span>
           <a
             href={`https://github.com/${site.githubUsername}`}

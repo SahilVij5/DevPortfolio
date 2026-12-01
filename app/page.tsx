@@ -1,5 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
+import { Suspense } from "react";
 import Link from "next/link";
+import { GitHubSection } from "@/components/live/github-section";
 import { DotPanel } from "@/components/layout/dot-panel";
 import { Row } from "@/components/layout/row";
 import { SectionHeading } from "@/components/layout/section-heading";
@@ -26,20 +28,23 @@ export default function HomePage() {
         <SocialGrid />
       </Row>
       <Row as="section" aria-labelledby="work-heading" id="work" innerClassName="py-12">
-        <SectionHeading id="work-heading" index="01" title="What I do" />
+        <SectionHeading id="work-heading" title="What I do" />
         <About />
       </Row>
+      <Suspense fallback={null}>
+        <GitHubSection />
+      </Suspense>
       <Row as="section" aria-labelledby="stack-heading" innerClassName="py-12">
-        <SectionHeading id="stack-heading" index="02" title="Technologies" />
+        <SectionHeading id="stack-heading" title="Technologies" />
         <Technologies />
       </Row>
       <Row as="section" aria-labelledby="experience-heading" id="experience" innerClassName="py-12">
-        <SectionHeading id="experience-heading" index="03" title="Experience" />
+        <SectionHeading id="experience-heading" title="Experience" />
         <Experience />
       </Row>
       <Row as="section" aria-labelledby="projects-heading" id="projects" innerClassName="py-12">
         <div className="flex items-baseline justify-between gap-4">
-          <SectionHeading id="projects-heading" index="04" title="Featured projects" />
+          <SectionHeading id="projects-heading" title="Featured projects" />
           <Link
             href="/projects"
             className="mb-6 inline-flex shrink-0 items-center gap-1 text-sm text-muted transition-colors duration-150 hover:text-accent-text"

@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Tracker } from "@/components/live/tracker";
+import { VisitorMap } from "@/components/live/visitor-map";
 import { Footer } from "@/components/layout/footer";
 import { Nav } from "@/components/layout/nav";
+import { Suspense } from "react";
 import { ThemeProvider } from "@/components/theme-provider";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -40,7 +43,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main id="main" className="flex-1">
             {children}
           </main>
-          <Footer />
+          <Footer>
+            <Suspense fallback={null}>
+              <VisitorMap />
+            </Suspense>
+          </Footer>
+          <Tracker />
         </ThemeProvider>
       </body>
     </html>

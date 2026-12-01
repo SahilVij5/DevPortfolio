@@ -23,7 +23,9 @@ function Box({ node }: { node: FlowNode }) {
       )}
     >
       <p className="text-[0.8rem] font-semibold text-foreground">{node.label}</p>
-      {node.detail && <p className="mt-0.5 font-mono text-[0.68rem] leading-snug text-subtle">{node.detail}</p>}
+      {node.detail && (
+        <p className="mt-0.5 font-mono text-[0.68rem] leading-snug text-subtle">{node.detail}</p>
+      )}
     </div>
   );
 }

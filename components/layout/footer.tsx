@@ -1,7 +1,7 @@
 import { Seal } from "@/components/brand/seal";
 import { DotPanel } from "@/components/layout/dot-panel";
 import { Row } from "@/components/layout/row";
-import { SocialIcon } from "@/components/ui/social-icon";
+import { SpriteIcon } from "@/components/ui/sprite-icon";
 import { site } from "@/content/site";
 import type { ReactNode } from "react";
 import { CopyrightYear } from "./copyright-year";
@@ -32,7 +32,7 @@ export function Footer({ children }: { children?: ReactNode }) {
                   {...(s.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className="inline-flex size-9 items-center justify-center rounded-md text-muted transition-colors duration-150 hover:bg-surface hover:text-foreground"
                 >
-                  <SocialIcon kind={s.kind} />
+                  <SpriteIcon name={s.kind} className="size-4" />
                 </a>
               </li>
             ))}

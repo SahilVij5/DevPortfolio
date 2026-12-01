@@ -1,7 +1,7 @@
 import { Suspense } from "react";
-import { SiGithub } from "react-icons/si";
 import { Logo } from "@/components/brand/logo";
 import { ViewCount } from "@/components/live/view-count";
+import { SpriteIcon } from "@/components/ui/sprite-icon";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { site } from "@/content/site";
 
@@ -35,7 +35,7 @@ export function Nav() {
             aria-label="GitHub profile"
             className="inline-flex size-8 items-center justify-center rounded-md text-muted transition-colors duration-150 hover:bg-surface hover:text-foreground"
           >
-            <SiGithub className="size-4" aria-hidden />
+            <SpriteIcon name="github" className="size-4" />
           </a>
           <ThemeToggle />
         </div>

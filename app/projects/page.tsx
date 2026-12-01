@@ -21,7 +21,7 @@ export default function ProjectsPage() {
         </p>
       </Row>
       <Row innerClassName="py-10">
-        <ProjectGrid projects={projects} />
+        <ProjectGrid projects={projects} headingLevel="h2" />
       </Row>
     </>
   );

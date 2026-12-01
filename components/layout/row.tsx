@@ -25,9 +25,7 @@ export function Row<T extends ElementType = "div">({
   const Component: ElementType = as ?? "div";
   return (
     <Component className={cn(divider && "rule-b", className)} {...rest}>
-      <div className={cn("rail-x mx-auto w-full max-w-3xl px-5 sm:px-8", innerClassName)}>
-        {children}
-      </div>
+      <div className={cn("rail-x mx-auto w-full max-w-3xl px-5 sm:px-8", innerClassName)}>{children}</div>
     </Component>
   );
 }

@@ -1,22 +1,11 @@
 import { Row } from "@/components/layout/row";
-import { COUNTRY_CELLS, LAND_ROWS, MAP_COLS, MAP_ROWS } from "@/lib/world-map-data";
+import { COUNTRY_CELLS } from "@/lib/world-map-data";
+import { MAP_HEIGHT, MAP_WIDTH, dotSegment } from "@/lib/map/dots";
 import { getVisitorStats, type VisitorStats } from "@/lib/live/stats";
 
-const GAP = 10;
 const MAX_CHIPS = 12;
 const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
 const numberFmt = new Intl.NumberFormat("en-IN");
-
-const dot = (index: number) => {
-  const x = (index % MAP_COLS) * GAP + GAP / 2;
-  const y = Math.floor(index / MAP_COLS) * GAP + GAP / 2;
-  return `M${x} ${y}h0`;
-};
-
-/** Every land dot as one path: round line caps on zero-length segments draw circles. */
-const LAND_PATH = LAND_ROWS.flatMap((row, r) =>
-  [...row].flatMap((ch, c) => (ch === "#" ? [dot(r * MAP_COLS + c)] : [])),
-).join("");
 
 function flag(code: string): string {
   return String.fromCodePoint(...[...code].map((ch) => 0x1f1e6 + ch.charCodeAt(0) - 65));
@@ -38,7 +27,10 @@ export async function VisitorMap() {
 
 export function VisitorMapView({ stats }: { stats: VisitorStats }) {
   const visited = stats.countries.filter((c) => COUNTRY_CELLS[c.code]);
-  const highlight = visited.flatMap((c) => COUNTRY_CELLS[c.code] ?? []).map(dot).join("");
+  const highlight = visited
+    .flatMap((c) => COUNTRY_CELLS[c.code] ?? [])
+    .map(dotSegment)
+    .join("");
   const n = stats.countries.length;
 
   return (
@@ -46,19 +38,25 @@ export function VisitorMapView({ stats }: { stats: VisitorStats }) {
       <h2 id="visitors-heading" className="sr-only">
         Visitors
       </h2>
-      <svg
-        viewBox={`0 0 ${MAP_COLS * GAP} ${MAP_ROWS * GAP}`}
-        className="h-auto w-full"
-        role="img"
-        aria-label={`World map highlighting the ${n} ${n === 1 ? "country" : "countries"} visitors came from`}
-        strokeLinecap="round"
-      >
-        <path d={LAND_PATH} className="stroke-foreground/20" strokeWidth={4} />
-        <path d={highlight} className="stroke-accent" strokeWidth={5.5} />
-      </svg>
+      <div className="relative" style={{ aspectRatio: `${MAP_WIDTH} / ${MAP_HEIGHT}` }}>
+        {/* Land layer: cached static SVG used as a mask so its colour follows the theme. */}
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-foreground/20 [mask-image:url(/world-dots.svg)] [mask-size:100%_100%] [mask-repeat:no-repeat]"
+        />
+        <svg
+          viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
+          className="absolute inset-0 size-full"
+          role="img"
+          aria-label={`World map highlighting the ${n} ${n === 1 ? "country" : "countries"} visitors came from`}
+          strokeLinecap="round"
+        >
+          <path d={highlight} className="stroke-accent" strokeWidth={6.5} />
+        </svg>
+      </div>
       <p className="mt-6 font-mono text-xs text-subtle">
-        <span className="text-foreground">{numberFmt.format(stats.views)}</span> unique daily visits
-        from <span className="text-foreground">{n}</span> {n === 1 ? "country" : "countries"}
+        <span className="text-foreground">{numberFmt.format(stats.views)}</span> unique daily visits from{" "}
+        <span className="text-foreground">{n}</span> {n === 1 ? "country" : "countries"}
       </p>
       <ul className="mt-3 flex flex-wrap gap-2">
         {stats.countries.slice(0, MAX_CHIPS).map((c) => (

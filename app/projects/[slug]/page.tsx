@@ -71,7 +71,10 @@ async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) 
         <p className="mt-3 max-w-xl text-muted">{project.summary}</p>
         <ul aria-label="Engineering highlights" className="mt-5 flex flex-wrap gap-2">
           {project.highlights.map((h) => (
-            <li key={h} className="rounded-md border border-dashed border-line-strong px-2 py-1 text-xs font-semibold">
+            <li
+              key={h}
+              className="rounded-md border border-dashed border-line-strong px-2 py-1 text-xs font-semibold"
+            >
               {h}
             </li>
           ))}

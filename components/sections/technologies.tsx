@@ -1,4 +1,4 @@
-import { TechIcon } from "@/components/ui/tech-icon";
+import { SpriteIcon } from "@/components/ui/sprite-icon";
 import type { Tech } from "@/content/site";
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -11,7 +11,7 @@ function Pill({ tech, muted }: { tech: Tech; muted?: boolean }) {
         muted ? "border-dashed border-line text-subtle" : "border-line text-muted",
       )}
     >
-      <TechIcon name={tech.icon} />
+      <SpriteIcon name={tech.icon} />
       {tech.name}
     </li>
   );

@@ -8,7 +8,11 @@ export function StatusBadge({ status }: { status: ProjectStatus }) {
         {live && (
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
         )}
-        <span className={live ? "relative size-1.5 rounded-full bg-accent" : "relative size-1.5 rounded-full bg-subtle"} />
+        <span
+          className={
+            live ? "relative size-1.5 rounded-full bg-accent" : "relative size-1.5 rounded-full bg-subtle"
+          }
+        />
       </span>
       {status}
     </span>

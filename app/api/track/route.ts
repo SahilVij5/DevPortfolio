@@ -26,7 +26,9 @@ export async function POST(request: Request): Promise<Response> {
 
   const day = new Date().toISOString().slice(0, 10);
   const salt = process.env.UPSTASH_REDIS_REST_TOKEN ?? "";
-  const hash = createHash("sha256").update(`${salt}|${clientIp(headers)}|${ua}|${day}`).digest("hex");
+  const hash = createHash("sha256")
+    .update(`${salt}|${clientIp(headers)}|${ua}|${day}`)
+    .digest("hex");
 
   try {
     const fresh = await redis.set(KEYS.seen(day, hash), 1, { nx: true, ex: TWO_DAYS });

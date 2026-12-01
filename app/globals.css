@@ -7,8 +7,8 @@
   --background: #fafaf9;
   --surface: #f2f2f0;
   --foreground: #121211;
-  --muted: #5f5f5c;
-  --subtle: #8a8a86;
+  --muted: #4f4f4c;
+  --subtle: #6b6b67;
   --line: rgb(0 0 0 / 0.16);
   --line-strong: rgb(0 0 0 / 0.28);
   --dot: rgb(0 0 0 / 0.14);
@@ -22,8 +22,8 @@
   --background: #0a0a0b;
   --surface: #121214;
   --foreground: #ededec;
-  --muted: #a1a1a0;
-  --subtle: #6e6e6c;
+  --muted: #a6a6a4;
+  --subtle: #87877f;
   --line: rgb(255 255 255 / 0.13);
   --line-strong: rgb(255 255 255 / 0.24);
   --dot: rgb(255 255 255 / 0.12);

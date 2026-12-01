@@ -7,14 +7,45 @@ import { Nav } from "@/components/layout/nav";
 import { Suspense } from "react";
 import { ThemeProvider } from "@/components/theme-provider";
 import { site } from "@/content/site";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: { default: `${site.name} · Full-Stack SDE`, template: `%s · ${site.name}` },
   description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: siteUrl }],
+  creator: site.name,
+  keywords: [
+    "Sahil Vij",
+    "full-stack developer",
+    "software engineer",
+    "Django",
+    "Next.js",
+    "UPI payments",
+    "fintech",
+    "Delhi NCR",
+    "Gurugram",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "/",
+    siteName: site.name,
+    title: `${site.name} · Full-Stack SDE`,
+    description: site.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} · Full-Stack SDE`,
+    description: site.description,
+  },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {

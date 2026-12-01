@@ -6,7 +6,10 @@ type SectionHeadingProps = { id: string; title: string };
  */
 export function SectionHeading({ id, title }: SectionHeadingProps) {
   return (
-    <h2 id={id} className="section-heading mb-6 flex items-baseline gap-3 text-lg font-semibold tracking-tight">
+    <h2
+      id={id}
+      className="section-heading mb-6 flex items-baseline gap-3 text-lg font-semibold tracking-tight"
+    >
       {title}
     </h2>
   );

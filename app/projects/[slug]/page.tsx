@@ -92,9 +92,14 @@ async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) 
           )}
         </div>
       </Row>
-      <Row innerClassName="py-0">
-        <div className="dot-matrix px-6 py-8">
-          <ProjectArt kind={project.art} className="mx-auto h-32 w-full max-w-md" />
+      <Row innerClassName="px-0 sm:px-0">
+        <div className="relative bg-surface/60">
+          <div aria-hidden className="dot-matrix absolute inset-0 opacity-70" />
+          <ProjectArt
+            kind={project.art}
+            logotype={project.logotype}
+            className="relative mx-auto aspect-[2/1] w-full max-w-xl"
+          />
         </div>
       </Row>
       <Row innerClassName="py-12">

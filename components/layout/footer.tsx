@@ -3,6 +3,7 @@ import { DotPanel } from "@/components/layout/dot-panel";
 import { Row } from "@/components/layout/row";
 import { SpriteIcon } from "@/components/ui/sprite-icon";
 import { site } from "@/content/site";
+import { socials } from "@/lib/content";
 import type { ReactNode } from "react";
 import { CopyrightYear } from "./copyright-year";
 
@@ -24,7 +25,7 @@ export function Footer({ children }: { children?: ReactNode }) {
             </div>
           </div>
           <ul className="flex items-center gap-1">
-            {site.socials.map((s) => (
+            {socials.map((s) => (
               <li key={s.kind}>
                 <a
                   href={s.href}

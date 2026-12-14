@@ -1,6 +1,4 @@
-import { Row } from "@/components/layout/row";
-import { Reveal } from "@/components/ui/reveal";
-import { SectionHeading } from "@/components/layout/section-heading";
+import { Section } from "@/components/layout/section";
 import { site } from "@/content/site";
 import { getContributions } from "@/lib/live/github";
 import { ContributionHeatmap } from "./contribution-heatmap";
@@ -10,11 +8,8 @@ export async function GitHubSection() {
   const calendar = await getContributions(site.githubUsername);
   if (!calendar) return null;
   return (
-    <Row as="section" aria-labelledby="github-heading" innerClassName="py-12">
-      <Reveal>
-        <SectionHeading id="github-heading" title="GitHub activity" />
-        <ContributionHeatmap calendar={calendar} profileUrl={`https://github.com/${site.githubUsername}`} />
-      </Reveal>
-    </Row>
+    <Section id="github" copy={site.sections.github}>
+      <ContributionHeatmap calendar={calendar} profileUrl={`https://github.com/${site.githubUsername}`} />
+    </Section>
   );
 }

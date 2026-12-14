@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import Image from "next/image";
+import { Row } from "@/components/layout/row";
 import { site } from "@/content/site";
 
 /** Checked at build time; drop /public/me.jpg in and rebuild to replace the placeholder. */
@@ -11,30 +12,46 @@ function PhotoPlaceholder() {
     <div
       role="img"
       aria-label={site.photo.alt}
-      className="flex size-full items-center justify-center bg-surface font-mono text-2xl font-medium tracking-tight text-subtle sm:text-3xl"
+      className="dot-matrix flex size-full items-center justify-center bg-surface font-mono text-3xl font-medium tracking-tight text-subtle"
     >
       {site.initials}
     </div>
   );
 }
 
+function StatusPill() {
+  return (
+    <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 py-1 pr-3 pl-2.5 text-xs text-muted">
+      <span className="relative flex size-2" aria-hidden>
+        <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
+        <span className="relative size-2 rounded-full bg-accent" />
+      </span>
+      {site.status}
+    </p>
+  );
+}
+
 export function Hero() {
   return (
     <>
-      {/* Dotted texture panel behind the hero row, densest behind the photo. */}
-      <div
-        aria-hidden
-        className="dot-matrix pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_90%_at_20%_50%,black_10%,transparent_75%)]"
-      />
-      <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
-        <div className="relative size-28 shrink-0 overflow-hidden rounded-2xl border border-line-strong bg-surface p-1 shadow-sm sm:size-32">
-          <div className="relative size-full overflow-hidden rounded-xl">
+      {/* Cover strip between the nav and the identity row. */}
+      <Row innerClassName="h-32 sm:h-40">
+        <div
+          aria-hidden
+          className="dot-matrix size-full [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)]"
+        />
+      </Row>
+
+      {/* Photo cell's outer edges sit on the left rail and the row's dashed rules. */}
+      <Row innerClassName="grid grid-cols-[auto_1fr] px-0 sm:px-0">
+        <div className="rule-r size-32 p-1.5 sm:size-40">
+          <div className="relative size-full overflow-hidden rounded-lg border border-line-strong">
             {hasPhoto ? (
               <Image
                 src={site.photo.src}
                 alt={site.photo.alt}
                 fill
-                sizes="128px"
+                sizes="160px"
                 priority
                 className="object-cover object-[50%_25%]"
               />
@@ -43,12 +60,18 @@ export function Hero() {
             )}
           </div>
         </div>
-        <div className="min-w-0">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{site.name}</h1>
-          <p className="mt-1.5 font-mono text-xs leading-relaxed text-muted sm:text-sm">{site.role}</p>
-          <p className="mt-4 max-w-xl text-[0.95rem] leading-relaxed text-muted">{site.tagline}</p>
+        <div className="flex min-w-0 flex-col justify-center gap-2.5 px-4 sm:px-8">
+          <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">{site.name}</h1>
+          <p className="font-mono text-xs leading-relaxed text-muted sm:text-sm">{site.role}</p>
+          <div>
+            <StatusPill />
+          </div>
         </div>
-      </div>
+      </Row>
+
+      <Row innerClassName="py-6">
+        <p className="max-w-2xl text-[0.95rem] leading-relaxed text-muted">{site.tagline}</p>
+      </Row>
     </>
   );
 }

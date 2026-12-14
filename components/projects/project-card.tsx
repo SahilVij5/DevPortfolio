@@ -13,12 +13,20 @@ type ProjectCardProps = {
 
 export function ProjectCard({ project, headingLevel: Heading = "h3" }: ProjectCardProps) {
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-line transition-colors duration-200 hover:border-line-strong">
-      <div className="dot-matrix border-b border-line bg-surface/40 px-6 py-4">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-line transition-colors duration-200 hover:border-foreground/40">
+      <div className="relative aspect-[2/1] overflow-hidden border-b border-line bg-surface">
+        <div aria-hidden className="dot-matrix absolute inset-0 opacity-70" />
         <ProjectArt
           kind={project.art}
-          className="mx-auto h-24 w-full transition-colors duration-200 group-hover:text-foreground"
+          logotype={project.logotype}
+          className="relative size-full transition-transform duration-300 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
+        <span
+          aria-hidden
+          className="absolute top-3 left-3 rounded border border-line bg-background/80 px-1.5 py-0.5 font-mono text-[0.6rem] tracking-[0.15em] text-subtle uppercase"
+        >
+          {project.title}
+        </span>
       </div>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-center justify-between gap-3">
@@ -48,7 +56,7 @@ export function ProjectCard({ project, headingLevel: Heading = "h3" }: ProjectCa
             className="inline-flex items-center gap-1 text-sm text-muted transition-colors duration-150 group-hover:text-accent-text"
           >
             Read case study
-            <ArrowUpRight className="size-3.5" />
+            <ArrowUpRight className="size-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
           </p>
         </div>
       </div>

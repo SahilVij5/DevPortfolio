@@ -55,7 +55,9 @@ export type Clock = { label: string; city: string; timeZone: string };
 export type ExperienceItem = {
   role: string;
   company: string;
-  period: string;
+  /** Leave as a [PLACEHOLDER] to hide it; the period then reads "Until {end}". */
+  start: string;
+  end: string;
   location: string;
   bullets: string[];
 };
@@ -67,6 +69,8 @@ export type ProjectArt = "rewards" | "payhub" | "bbps" | "streaming" | "marketpl
 export type Project = {
   slug: string;
   title: string;
+  /** Short word drawn as the big outlined logotype on the card art. */
+  logotype: string;
   status: ProjectStatus;
   liveUrl?: string;
   summary: string;
@@ -74,6 +78,8 @@ export type Project = {
   tags: string[];
   art: ProjectArt;
 };
+
+export type SectionCopy = { eyebrow: string; title: string };
 
 /** A run of text where `strong` segments are rendered bold. */
 export type RichText = { text: string; strong?: boolean }[];
@@ -87,6 +93,8 @@ export const site = {
   initials: "SV",
   url: "[SITE_URL]",
   role: "Software Engineer (SDE) · Full-Stack · Payments & Commerce",
+  /** Status pill under the role line. */
+  status: "Available for work",
   tagline:
     "I build complete products end-to-end, from Postgres schemas and payment webhooks to the Next.js UI your users actually touch.",
   description:
@@ -98,6 +106,14 @@ export const site = {
     src: "/me.jpg",
     alt: "Portrait of Sahil Vij",
   },
+
+  sections: {
+    about: { eyebrow: "About", title: "What I do" },
+    github: { eyebrow: "GitHub", title: "Contribution activity" },
+    skills: { eyebrow: "Skills", title: "Technologies" },
+    experience: { eyebrow: "Experience", title: "Where I've worked" },
+    projects: { eyebrow: "Projects", title: "Featured projects" },
+  } satisfies Record<string, SectionCopy>,
 
   nav: [
     { label: "Work", href: "#work" },
@@ -254,7 +270,8 @@ export const site = {
     {
       role: "Software Development Engineer",
       company: "GSX Solutions Pvt. Ltd.",
-      period: "July 2025 – Present",
+      start: "July 2025",
+      end: "Present",
       location: "New Delhi",
       bullets: [
         "One-person product team owning architecture, backend, frontend, and deployment for 10+ production platforms.",
@@ -266,7 +283,8 @@ export const site = {
     {
       role: "Freelance Web Developer",
       company: "Self-employed",
-      period: "[START_MONTH_YEAR] – June 2025",
+      start: "[START_MONTH_YEAR]",
+      end: "June 2025",
       location: "Delhi NCR / Remote",
       bullets: [
         "Business websites and online stores on Shopify, WordPress, and custom code; custom GST-ready invoicing apps for organisations.",
@@ -278,6 +296,7 @@ export const site = {
     {
       slug: "rewardhub",
       title: "RewardHub",
+      logotype: "RewardHub",
       status: "Live",
       liveUrl: "https://frolerstream.com",
       summary: "Multi-tenant rewards & business payouts SaaS.",
@@ -288,6 +307,7 @@ export const site = {
     {
       slug: "payhub-integration",
       title: "PayHub Integration",
+      logotype: "PayHub",
       status: "Production",
       summary: "UPI pay-in/payout across multiple gateways inside product apps.",
       highlights: ["signed webhook verification", "pending-txn polling + refunds"],
@@ -297,6 +317,7 @@ export const site = {
     {
       slug: "bbps-bill-payments",
       title: "BBPS Bill Payments",
+      logotype: "BBPS",
       status: "Production",
       summary: "Bill fetch, bill pay, and recharges via BBPS aggregator APIs.",
       highlights: ["checksum-signed requests", "biller/operator mapping"],
@@ -306,6 +327,7 @@ export const site = {
     {
       slug: "streaming-platform",
       title: "Streaming Platform",
+      logotype: "Streaming",
       status: "Production",
       summary: "Pay-per-view and subscriptions running side by side on one wallet.",
       highlights: ["48-hour access windows", "Cloudflare Stream signed URLs"],
@@ -315,6 +337,7 @@ export const site = {
     {
       slug: "multi-vendor-marketplace",
       title: "Multi-vendor Marketplace",
+      logotype: "Marketplace",
       status: "Production",
       summary: "Full marketplace shipped solo in 6 weeks.",
       highlights: ["auto-generated PDF invoices", "lakhs of ledger rows migrated"],

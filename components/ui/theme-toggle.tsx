@@ -2,6 +2,7 @@
 
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
+import { chipClass } from "./chip";
 
 /** Both icons are rendered and swapped via CSS, so markup is identical on server and client. */
 export function ThemeToggle() {
@@ -11,7 +12,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="inline-flex size-8 items-center justify-center rounded-md text-muted transition-colors duration-150 hover:bg-surface hover:text-foreground"
+      className={chipClass}
       aria-label="Toggle colour theme"
     >
       <Sun className="hidden size-4 dark:block" aria-hidden />

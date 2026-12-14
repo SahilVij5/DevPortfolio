@@ -45,17 +45,12 @@ function format(ms: number, timeZone: string) {
   return f.format(ms);
 }
 
-type ClockProps = { label: string; city: string; timeZone: string };
-
-export function Clock({ label, city, timeZone }: ClockProps) {
+/** Live HH:MM for a time zone; renders "--:--" on the server and during hydration. */
+export function ClockTime({ timeZone, className }: { timeZone: string; className?: string }) {
   const ms = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   return (
-    <span className="inline-flex items-baseline gap-1.5" title={city}>
-      <span className="text-subtle">{label}</span>
-      <time className="tabular-nums text-foreground" suppressHydrationWarning>
-        {ms ? format(ms, timeZone) : "--:--"}
-      </time>
-      <span className="sr-only">{`in ${city}`}</span>
-    </span>
+    <time className={className} suppressHydrationWarning>
+      {ms ? format(ms, timeZone) : "--:--"}
+    </time>
   );
 }

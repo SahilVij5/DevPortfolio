@@ -2,7 +2,6 @@ import { ArrowUpRight } from "lucide-react";
 import { Suspense } from "react";
 import Link from "next/link";
 import { GitHubSection } from "@/components/live/github-section";
-import { DotPanel } from "@/components/layout/dot-panel";
 import { Row } from "@/components/layout/row";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { ProjectGrid } from "@/components/projects/project-grid";
@@ -18,10 +17,7 @@ import { site } from "@/content/site";
 export default function HomePage() {
   return (
     <>
-      <Row innerClassName="py-0">
-        <DotPanel />
-      </Row>
-      <Row innerClassName="py-12 sm:py-14">
+      <Row innerClassName="relative py-14 sm:py-16">
         <Hero />
       </Row>
       <Row innerClassName="space-y-4 py-8">

@@ -12,9 +12,9 @@
   --line: rgb(0 0 0 / 0.16);
   --line-strong: rgb(0 0 0 / 0.28);
   --dot: rgb(0 0 0 / 0.14);
-  --accent: #e5484d;
-  /* darker vermillion for small text on light backgrounds (WCAG AA) */
-  --accent-text: #c62a2f;
+  --accent: #10b981;
+  /* darker emerald for small text on light backgrounds: 5.25:1 on background, 4.89:1 on surface (WCAG AA) */
+  --accent-text: #047857;
   color-scheme: light;
 }
 
@@ -27,8 +27,8 @@
   --line: rgb(255 255 255 / 0.13);
   --line-strong: rgb(255 255 255 / 0.24);
   --dot: rgb(255 255 255 / 0.12);
-  --accent: #e5484d;
-  --accent-text: #ef6a6e;
+  --accent: #10b981;
+  --accent-text: #34d399;
   color-scheme: dark;
 }
 
@@ -100,7 +100,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-text);
   outline-offset: 3px;
   border-radius: 2px;
 }

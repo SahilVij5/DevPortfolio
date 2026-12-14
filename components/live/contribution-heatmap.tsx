@@ -9,10 +9,10 @@ const TOP = 16; // room for month labels
 
 const LEVELS: { level: ContributionLevel; className: string; label: string }[] = [
   { level: "NONE", className: "fill-foreground/[0.07]", label: "No contributions" },
-  { level: "FIRST_QUARTILE", className: "fill-foreground/25", label: "Low" },
-  { level: "SECOND_QUARTILE", className: "fill-foreground/45", label: "Medium" },
-  { level: "THIRD_QUARTILE", className: "fill-foreground/70", label: "High" },
-  { level: "FOURTH_QUARTILE", className: "fill-foreground", label: "Highest" },
+  { level: "FIRST_QUARTILE", className: "fill-accent/30", label: "Low" },
+  { level: "SECOND_QUARTILE", className: "fill-accent/55", label: "Medium" },
+  { level: "THIRD_QUARTILE", className: "fill-accent/80", label: "High" },
+  { level: "FOURTH_QUARTILE", className: "fill-accent", label: "Highest" },
 ];
 
 const square = (x: number, y: number) => `M${x} ${y}h${CELL}v${CELL}h-${CELL}z`;

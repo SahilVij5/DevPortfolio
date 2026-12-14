@@ -83,8 +83,8 @@ const EMAIL = "sahilvij.me@gmail.com";
 
 export const site = {
   name: "Sahil Vij",
-  /** Katakana "Sa" used inside the hanko seal. */
-  sealGlyph: "サ",
+  /** Monogram used in the logo mark and the photo placeholder. */
+  initials: "SV",
   url: "[SITE_URL]",
   role: "Software Engineer (SDE) · Full-Stack · Payments & Commerce",
   tagline:

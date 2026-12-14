@@ -1,4 +1,4 @@
-import { Seal } from "@/components/brand/seal";
+import { Monogram } from "@/components/brand/monogram";
 import { DotPanel } from "@/components/layout/dot-panel";
 import { Row } from "@/components/layout/row";
 import { SpriteIcon } from "@/components/ui/sprite-icon";
@@ -15,7 +15,7 @@ export function Footer({ children }: { children?: ReactNode }) {
         <DotPanel className="mb-8 h-16" />
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <Seal className="size-9 -rotate-3" />
+            <Monogram className="size-9" />
             <div>
               <p className="font-mono text-sm font-medium">{site.name}</p>
               <p className="font-mono text-xs text-subtle">

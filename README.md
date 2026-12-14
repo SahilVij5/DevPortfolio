@@ -21,7 +21,7 @@ Everything renders without env vars. Live sections (GitHub heatmap, view count, 
 | Case studies | `content/projects/<slug>.mdx` (slug must match `site.projects`) |
 | Architecture diagrams | `<Flow />` in MDX → `components/mdx/flow.tsx` |
 | Colours / grid primitives | `app/globals.css` |
-| Hanko seal geometry | `components/brand/seal-paths.ts` (favicon: `app/icon.svg`) |
+| "SV" monogram geometry | `components/brand/monogram-paths.ts` (favicon: `app/icon.svg`) |
 | Icon sprite | generated into `public/icons.svg` by `scripts/build-icons.mjs` (runs before every build) |
 | World map land mask | `lib/world-map-data.ts` (generated, Natural Earth 1:50m) |
 

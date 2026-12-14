@@ -1,12 +1,17 @@
 import { ImageResponse } from "next/og";
-import { SEAL_FRAME, SEAL_GLYPH_PATHS, SEAL_VIEWBOX } from "@/components/brand/seal-paths";
+import {
+  MONOGRAM_COLORS,
+  MONOGRAM_PATHS,
+  MONOGRAM_STROKE,
+  MONOGRAM_VIEWBOX,
+} from "@/components/brand/monogram-paths";
 import { site } from "@/content/site";
 
 export const alt = `${site.name}, ${site.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const ACCENT = "#E5484D";
+const ACCENT = "#10B981";
 const LINE = "rgba(255,255,255,0.14)";
 
 export default function OpengraphImage() {
@@ -36,27 +41,34 @@ export default function OpengraphImage() {
             borderRight: `2px dashed ${LINE}`,
           }}
         >
-          <svg
-            width="96"
-            height="96"
-            viewBox={SEAL_VIEWBOX}
-            fill="none"
-            stroke={ACCENT}
-            strokeLinecap="round"
-            strokeLinejoin="round"
+          <div
+            style={{
+              width: 104,
+              height: 104,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              borderRadius: 24,
+              background: MONOGRAM_COLORS.square,
+              border: `2px solid ${MONOGRAM_COLORS.border}`,
+              boxShadow: "inset 0 2px 0 rgba(255,255,255,0.10), inset 0 -4px 10px rgba(0,0,0,0.5)",
+            }}
           >
-            <rect
-              x={SEAL_FRAME.x}
-              y={SEAL_FRAME.y}
-              width={SEAL_FRAME.size}
-              height={SEAL_FRAME.size}
-              rx={SEAL_FRAME.radius}
-              strokeWidth={2.25}
-            />
-            {SEAL_GLYPH_PATHS.map((d) => (
-              <path key={d} d={d} strokeWidth={2.5} />
-            ))}
-          </svg>
+            <svg
+              width="100"
+              height="100"
+              viewBox={MONOGRAM_VIEWBOX}
+              fill="none"
+              stroke={MONOGRAM_COLORS.letters}
+              strokeWidth={MONOGRAM_STROKE}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              {MONOGRAM_PATHS.map((d) => (
+                <path key={d} d={d} />
+              ))}
+            </svg>
+          </div>
           <div style={{ marginTop: 48, fontSize: 80, fontWeight: 700, letterSpacing: -2 }}>{site.name}</div>
           <div style={{ marginTop: 12, fontSize: 28, color: "#A1A1A0" }}>{site.role}</div>
           <div

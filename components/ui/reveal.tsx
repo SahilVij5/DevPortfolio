@@ -30,7 +30,10 @@ export function Reveal({ children, className }: { children: ReactNode; className
           el,
           { opacity: [0, 1], transform: ["translateY(12px)", "translateY(0)"] },
           { duration: 0.25, ease: "easeOut" },
-        );
+        ).then(() => {
+          // A leftover transform would make this a containing block for fixed tooltips inside.
+          el.style.transform = "";
+        });
       },
       { margin: VIEWPORT_MARGIN },
     );

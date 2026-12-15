@@ -1,5 +1,6 @@
 import "server-only";
 import { cacheLife } from "next/cache";
+import { devWarn, readSecret } from "@/lib/env";
 
 export type ContributionLevel =
   | "NONE"
@@ -46,7 +47,7 @@ export async function getContributions(login: string): Promise<ContributionCalen
   "use cache";
   cacheLife("hours");
 
-  const token = process.env.GITHUB_TOKEN;
+  const token = readSecret("GITHUB_TOKEN");
   if (!token) return null;
 
   try {
@@ -55,10 +56,16 @@ export async function getContributions(login: string): Promise<ContributionCalen
       headers: { Authorization: `bearer ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify({ query: QUERY, variables: { login } }),
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      devWarn(`GitHub contributions request failed (HTTP ${res.status}); heatmap hidden.`);
+      return null;
+    }
     const json = (await res.json()) as GraphQLResponse;
     const cal = json.data?.user?.contributionsCollection.contributionCalendar;
-    if (!cal) return null;
+    if (!cal) {
+      devWarn("GitHub contributions response had no calendar; heatmap hidden.");
+      return null;
+    }
     return {
       total: cal.totalContributions,
       weeks: cal.weeks.map((w) =>
@@ -70,6 +77,7 @@ export async function getContributions(login: string): Promise<ContributionCalen
       ),
     };
   } catch {
+    devWarn("GitHub contributions request failed (network); heatmap hidden.");
     return null;
   }
 }

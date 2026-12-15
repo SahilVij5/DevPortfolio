@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { ExternalLink } from "@/components/ui/external-link";
 import type { ContributionCalendar, ContributionLevel } from "@/lib/live/github";
+import { HeatmapHover } from "./heatmap-hover";
 
 const CELL = 10;
 const GAP = 3;
@@ -44,27 +45,36 @@ export function ContributionHeatmap({ calendar, profileUrl }: Props) {
   const width = calendar.weeks.length * STEP - GAP;
   const height = TOP + 7 * STEP - GAP;
   const total = new Intl.NumberFormat("en-IN").format(calendar.total);
+  const days = calendar.weeks.flat();
 
   return (
     <div>
       <div className="-mx-1 overflow-x-auto px-1 pb-2 [direction:rtl]">
-        <svg
-          viewBox={`0 0 ${width} ${height}`}
-          width={width}
-          height={height}
-          role="img"
-          aria-label={`GitHub contribution heatmap: ${total} contributions in the last year`}
-          className="block max-w-none [direction:ltr]"
+        <HeatmapHover
+          counts={days.map((d) => d.count)}
+          start={days[0]?.date ?? ""}
+          cell={CELL}
+          step={STEP}
+          top={TOP}
         >
-          {months.map((m) => (
-            <text key={`${m.x}-${m.label}`} x={m.x} y={10} className="fill-subtle font-mono text-[9px]">
-              {m.label}
-            </text>
-          ))}
-          {LEVELS.map((l) => (
-            <path key={l.level} d={paths.get(l.level)} className={l.className} />
-          ))}
-        </svg>
+          <svg
+            viewBox={`0 0 ${width} ${height}`}
+            width={width}
+            height={height}
+            role="img"
+            aria-label={`GitHub contribution heatmap: ${total} contributions in the last year`}
+            className="block max-w-none [direction:ltr]"
+          >
+            {months.map((m) => (
+              <text key={`${m.x}-${m.label}`} x={m.x} y={10} className="fill-subtle font-mono text-[9px]">
+                {m.label}
+              </text>
+            ))}
+            {LEVELS.map((l) => (
+              <path key={l.level} d={paths.get(l.level)} className={l.className} />
+            ))}
+          </svg>
+        </HeatmapHover>
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-subtle">
         <p>

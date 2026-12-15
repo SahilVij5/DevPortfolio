@@ -1,4 +1,4 @@
-import { Row } from "@/components/layout/row";
+import { SpecRow } from "@/components/layout/spec-row";
 import { COUNTRY_CELLS } from "@/lib/world-map-data";
 import { MAP_HEIGHT, MAP_WIDTH, dotSegment } from "@/lib/map/dots";
 import { getVisitorStats, type VisitorStats } from "@/lib/live/stats";
@@ -34,7 +34,7 @@ export function VisitorMapView({ stats }: { stats: VisitorStats }) {
   const n = stats.countries.length;
 
   return (
-    <Row as="section" aria-labelledby="visitors-heading" innerClassName="py-10">
+    <SpecRow label="Visitors" as="section" labelledBy="visitors-heading">
       <h2 id="visitors-heading" className="sr-only">
         Visitors
       </h2>
@@ -54,9 +54,11 @@ export function VisitorMapView({ stats }: { stats: VisitorStats }) {
           <path d={highlight} className="stroke-accent" strokeWidth={6.5} />
         </svg>
       </div>
+      {/* The only place this summary appears. Visitors are counted once per day. */}
       <p className="mt-6 font-mono text-xs text-subtle">
-        <span className="text-foreground">{numberFmt.format(stats.views)}</span> unique daily visits from{" "}
-        <span className="text-foreground">{n}</span> {n === 1 ? "country" : "countries"}
+        <span className="text-foreground">{numberFmt.format(stats.views)}</span>{" "}
+        {stats.views === 1 ? "visitor" : "visitors"} from <span className="text-foreground">{n}</span>{" "}
+        {n === 1 ? "country" : "countries"}
       </p>
       <ul className="mt-3 flex flex-wrap gap-2">
         {stats.countries.slice(0, MAX_CHIPS).map((c) => (
@@ -73,6 +75,6 @@ export function VisitorMapView({ stats }: { stats: VisitorStats }) {
           <li className="px-2 py-1 font-mono text-[0.7rem] text-subtle">+{n - MAX_CHIPS} more</li>
         )}
       </ul>
-    </Row>
+    </SpecRow>
   );
 }

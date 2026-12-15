@@ -1,10 +1,11 @@
 import "server-only";
 import { Redis } from "@upstash/redis";
+import { readSecret } from "@/lib/env";
 
 /** Returns a client only when both Upstash env vars are present; callers render nothing otherwise. */
 export function getRedis(): Redis | null {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  const url = readSecret("UPSTASH_REDIS_REST_URL");
+  const token = readSecret("UPSTASH_REDIS_REST_TOKEN");
   if (!url || !token) return null;
   return new Redis({ url, token, cache: "default", automaticDeserialization: true });
 }

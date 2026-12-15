@@ -4,11 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/build-icons.mjs",
+    "prebuild": "node scripts/build-icons.mjs && node scripts/build-info.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "icons": "node scripts/build-icons.mjs"
+    "icons": "node scripts/build-icons.mjs",
+    "signature": "node scripts/build-signature.mjs",
+    "predev": "node scripts/build-info.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
@@ -28,12 +30,14 @@
     "tailwind-merge": "^3.7.2"
   },
   "devDependencies": {
+    "@fontsource/mrs-saint-delafield": "^5.3.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "opentype.js": "^2.0.2",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

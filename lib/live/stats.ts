@@ -1,5 +1,6 @@
 import "server-only";
 import { cacheLife } from "next/cache";
+import { devWarn } from "@/lib/env";
 import { KEYS, getRedis } from "./redis";
 
 export type CountryCount = { code: string; count: number };
@@ -27,6 +28,7 @@ export async function getVisitorStats(): Promise<VisitorStats | null> {
     }
     return { views: Number(views ?? 0), countries };
   } catch {
+    devWarn("Upstash read failed; view counter and visitor map hidden.");
     return null;
   }
 }

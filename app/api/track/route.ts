@@ -1,4 +1,6 @@
+import "server-only";
 import { createHash } from "node:crypto";
+import { readSecret } from "@/lib/env";
 import { isBot, isPrefetch } from "@/lib/live/bots";
 import { KEYS, getRedis } from "@/lib/live/redis";
 
@@ -15,6 +17,8 @@ function clientIp(headers: Headers): string {
 export async function POST(request: Request): Promise<Response> {
   const noContent = new Response(null, { status: 204 });
   const { headers } = request;
+  // `next dev` never writes, so local work doesn't inflate the real counter.
+  if (process.env.NODE_ENV === "development") return noContent;
   const redis = getRedis();
   if (!redis) return noContent;
 
@@ -25,7 +29,7 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const day = new Date().toISOString().slice(0, 10);
-  const salt = process.env.UPSTASH_REDIS_REST_TOKEN ?? "";
+  const salt = readSecret("UPSTASH_REDIS_REST_TOKEN") ?? "";
   const hash = createHash("sha256")
     .update(`${salt}|${clientIp(headers)}|${ua}|${day}`)
     .digest("hex");
